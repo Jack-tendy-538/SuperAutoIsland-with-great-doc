@@ -35,6 +35,14 @@ jobs:
         working-directory: SuperAutoIsland.Frontend
         run: npm ci
 
+      - name: Set up ClassIsland
+        id: classisland
+        uses: Jack-tendy-538/SetupClassIslandWorkflow@feat/classisland-artifact-setup
+        with:
+          ref: master
+          artifact-name: out_app_windows_x64_full_folder
+          release-asset-name: ClassIsland_app_windows_x64_full_folder.zip
+
       - name: Build
         run: 'pwsh -ep bypass ./scripts/build.ps1'
 
